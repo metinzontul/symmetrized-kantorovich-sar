@@ -5,6 +5,14 @@ version: 1.0.0
 date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/metinzontul/symmetrized-kantorovich-sar"
+doi: "10.5281/zenodo.25108060"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25108060"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25108061"
+    description: "Version 1.0.0, used for the paper"
 authors:
   - family-names: Anastassiou
     given-names: George A.

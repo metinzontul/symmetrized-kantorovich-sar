@@ -1,5 +1,7 @@
 # Symmetrized Kantorovich NN operators on boxes: Sentinel-1 SAR experiments
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108060.svg)](https://doi.org/10.5281/zenodo.25108060)
+
 Code and results for the paper
 
 > G. A. Anastassiou, S. Karateke, M. Zontul,
@@ -14,7 +16,8 @@ patches from the RETINA dataset under two degradation models, the
 linear-power experiment, the checks of the theory and the runtime test.
 
 If you use this code, please cite the paper and the archived software
-(see `CITATION.cff`).
+(see `CITATION.cff`). DOI of all versions: https://doi.org/10.5281/zenodo.25108060;
+version 1.0.0, used for the paper: https://doi.org/10.5281/zenodo.25108061.
 
 ## Contents
 
