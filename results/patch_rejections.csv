@@ -1,0 +1,9 @@
+scene,split,candidates,rejected_invalid,rejected_floor,valid,kept
+Berlin,test,2014,0,1,2013,40
+Granada,test,682,0,0,682,40
+Lisbon,test,1271,0,0,1271,40
+Madrid,val,1716,0,0,1716,40
+Normandy,val,560,0,0,560,40
+Paris,val,1750,0,0,1750,40
+Rome,test,704,0,1,703,40
+Yorkshire_Dales,val,560,0,0,560,40

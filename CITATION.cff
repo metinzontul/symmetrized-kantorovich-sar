@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the archived software."
+title: "Symmetrized Kantorovich NN operators on boxes: Sentinel-1 SAR experiments"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/metinzontul/symmetrized-kantorovich-sar"
+authors:
+  - family-names: Anastassiou
+    given-names: George A.
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+  - family-names: Karateke
+    given-names: Seda
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+  - family-names: Zontul
+    given-names: Metin
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+keywords:
+  - neural network operators
+  - Kantorovich operators
+  - symmetrized hyperbolic tangent
+  - synthetic aperture radar
+  - Sentinel-1
+  - image rescaling
+preferred-citation:
+  type: article
+  title: "Multivariate Symmetrized Neural Network Operators of Kantorovich Type on Boxes, with an Application to Sentinel-1 SAR Data"
+  authors:
+    - family-names: Anastassiou
+      given-names: George A.
+    - family-names: Karateke
+      given-names: Seda
+    - family-names: Zontul
+      given-names: Metin
+  journal: "Mathematics"
+  year: 2026
+  # doi: "10.3390/mathXXXXXXX"   (add after publication)

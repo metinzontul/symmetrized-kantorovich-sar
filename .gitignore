@@ -1,0 +1,9 @@
+# Sentinel-1 data are not redistributed (see README)
+data/raw/*.tif
+data/raw/*.rar
+data/raw/ssa2/
+data/patches/
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
