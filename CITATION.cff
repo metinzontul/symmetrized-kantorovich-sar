@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25108061"
     description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25155344"
+    description: "Version 1.1.0, used for the paper"
 authors:
   - family-names: Anastassiou
     given-names: George A.
