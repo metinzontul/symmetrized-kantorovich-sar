@@ -1,0 +1,359 @@
+
+===== Berlin.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Berlin', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Berlin.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Berlin.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -16.51 dB
+band 2 tags: {}  namespaces: []
+band 2 median -10.66 dB
+tag 256 ImageWidth: 13390
+tag 257 ImageLength: 9732
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Berlin
+tag 273 StripOffsets: (32959083, 554205003)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 9732
+tag 279 StripByteCounts: (521245920, 521245920)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00011451067488010835, 0.00010669313162736671, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... 14.33173912 53.05520102
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Berlin.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-DA ... (8560919 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Granada.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Granada', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Granada.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Granada.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -18.05 dB
+band 2 tags: {}  namespaces: []
+band 2 median -11.48 dB
+tag 256 ImageWidth: 8006
+tag 257 ImageLength: 5638
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Granada
+tag 273 StripOffsets: (17011800, 197563112)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 5638
+tag 279 StripByteCounts: (180551312, 180551312)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00014045116743766073, 7.261435304428687e-05, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... -4.10128106 36.80540523
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Granada.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-D ... (8580355 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Lisbon.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Lisbon', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Lisbon.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Lisbon.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -19.94 dB
+band 2 tags: {}  namespaces: []
+band 2 median -13.29 dB
+tag 256 ImageWidth: 10363
+tag 257 ImageLength: 7824
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Lisbon
+tag 273 StripOffsets: (23629503, 347949951)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 7824
+tag 279 StripByteCounts: (324320448, 324320448)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00013553803455579327, 7.315514133665602e-05, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... -9.60832172 38.42799433
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Lisbon.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-DA ... (8442779 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Madrid.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Madrid', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Madrid.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Madrid.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -18.21 dB
+band 2 tags: {}  namespaces: []
+band 2 median -11.93 dB
+tag 256 ImageWidth: 13212
+tag 257 ImageLength: 8357
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Madrid
+tag 273 StripOffsets: (28983404, 470634140)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 8357
+tag 279 StripByteCounts: (441650736, 441650736)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (9.297574371647244e-05, 0.00010630146037016175, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... -2.94772279 40.92335487
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Madrid.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-DA ... (8311864 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Normandy.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Normandy', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Normandy.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Normandy.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -20.45 dB
+band 2 tags: {}  namespaces: []
+band 2 median -12.98 dB
+tag 256 ImageWidth: 7114
+tag 257 ImageLength: 5096
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Normandy
+tag 273 StripOffsets: (15352179, 160363955)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 5096
+tag 279 StripByteCounts: (145011776, 145011776)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00015985371463478337, 7.236667941867836e-05, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5        0.5        0.        ... -2.5781063 48.3590779  0.       ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Normandy.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM- ... (8589885 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Paris.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Paris', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Paris.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Paris.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -17.50 dB
+band 2 tags: {}  namespaces: []
+band 2 median -11.25 dB
+tag 256 ImageWidth: 12644
+tag 257 ImageLength: 8877
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Paris
+tag 273 StripOffsets: (29549163, 478512315)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 8877
+tag 279 StripByteCounts: (448963152, 448963152)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00015824945854836514, 7.417993240466103e-05, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ...  1.33888663 48.51845167
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Paris.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-DAT ... (8567736 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Rome.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Rome', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Rome.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Rome.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -17.98 dB
+band 2 tags: {}  namespaces: []
+band 2 median -11.63 dB
+tag 256 ImageWidth: 8155
+tag 257 ImageLength: 5634
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Rome
+tag 273 StripOffsets: (17088621, 200869701)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 5634
+tag 279 StripByteCounts: (183781080, 183781080)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (9.607119614329918e-05, 0.00010585970740351058, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... 12.98963116 42.1322263
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Rome.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFILE>BEAM-DATA ... (8488219 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>
+
+===== Yorkshire_Dales.tif
+bands 2, dtype ('float32', 'float32'), descriptions (None, None)
+dataset tags [None]: {'TIFFTAG_IMAGEDESCRIPTION': 'Yorkshire_Dales', 'TIFFTAG_XRESOLUTION': '1', 'TIFFTAG_YRESOLUTION': '1', 'TIFFTAG_RESOLUTIONUNIT': '1 (unitless)', 'AREA_OR_POINT': 'Area'}
+dataset tags [IMAGE_STRUCTURE]: {'INTERLEAVE': 'BAND'}
+dataset tags [DERIVED_SUBDATASETS]: {'DERIVED_SUBDATASET_1_NAME': 'DERIVED_SUBDATASET:LOGAMPLITUDE:data\\raw\\Yorkshire_Dales.tif', 'DERIVED_SUBDATASET_1_DESC': 'log10 of amplitude of input bands from data\\raw\\Yorkshire_Dales.tif'}
+band 1 tags: {}  namespaces: []
+band 1 median -19.31 dB
+band 2 tags: {}  namespaces: []
+band 2 median -13.11 dB
+tag 256 ImageWidth: 7281
+tag 257 ImageLength: 5110
+tag 258 BitsPerSample: (32, 32)
+tag 259 Compression: 1
+tag 262 PhotometricInterpretation: 1
+tag 270 ImageDescription: Yorkshire_Dales
+tag 273 StripOffsets: (15583525, 164407165)
+tag 277 SamplesPerPixel: 2
+tag 278 RowsPerStrip: 5110
+tag 279 StripByteCounts: (148823640, 148823640)
+tag 282 XResolution: (1, 1)
+tag 283 YResolution: (1, 1)
+tag 284 PlanarConfiguration: 2
+tag 296 ResolutionUnit: 1
+tag 339 SampleFormat: (<SAMPLEFORMAT.IEEEFP: 3>, <SAMPLEFORMAT.IEEEFP: 3>)
+tag 33550 ModelPixelScaleTag: (0.00018275311390231197, 7.218568695321892e-05, 0.0)
+tag 33922 ModelTiepointTag: [ 0.5         0.5         0.         ... -1.59833435 54.2077511
+  0.        ]
+tag 34735 GeoKeyDirectoryTag: (1, 1, 2, 3, 1024, 0, 1, 2, 1025, 0, 1, 1, 2048, 0, 1, 4326)
+tag 65000 65000: <?xml version="1.0" encoding="ISO-8859-1"?>
+
+<Dimap_Document name="Yorkshire_Dales.dim">
+
+    <Metadata_Id>
+
+        <METADATA_FORMAT version="2.13.0">DIMAP</METADATA_FORMAT>
+
+        <METADATA_PROFIL ... (8631528 characters)
+   -> polarization-related strings in tag 65000: ['BAND_NAME>\r', 'BAND_NAME>Sigma0_VH', 'BAND_NAME>Sigma0_VV', 'Polarisation" type="ascii" mode="rw">0', 'Polarisation" type="ascii" mode="rw">VH', 'Polarisation" type="ascii" mode="rw">VV', 'Polarisations" type="ascii">VH,VV', 'Polarization" unit="" type="ascii" mode="rw">-', 'Polarization" unit="" type="ascii" mode="rw">VH', 'Polarization" unit="" type="ascii" mode="rw">VV', 'Sigma0_VH', 'Sigma0_VV', 'band_names" desc="corresponding bands" unit="" type="ascii" mode="rw"', 'polarisation', 'polarisation" type="ascii" mode="rw">VH', 'polarisation" type="ascii" mode="rw">VV', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VH', 'polarization" desc="Polarization" unit="" type="ascii" mode="rw">VV', 'vh', 'vv']
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_INDEX>0</BAND_INDEX>
+      <BAND_NAME>Sigma0_VH</BAND_NAME>
+      <BAND_INDEX>1</BAND_INDEX>
+      <BAND_NAME>Sigma0_VV</BAND_NAME>

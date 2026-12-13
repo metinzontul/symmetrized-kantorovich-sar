@@ -6,9 +6,11 @@ Usage (from src):   python theory_checks.py            (D2, S=2, VV by default)
                     python theory_checks.py --model D1 --S 2 --band VV
 Runtime: a few minutes.
 
-(i)   L2 error ||K f_A - f_A||_{L2(Q_A)} against n, slope vs -1/2 and the bound of
-      the Corollary on quantitative rates. Computed on the central 16 x 16 block of
-      each A (midpoint rule, max(16, 8n) points per pixel and coordinate).
+(i)   L2 error ||K f_Ac - f_Ac||_{L2(Qc)} against n, slope vs -1/2 and the bound of
+      the Corollary on quantitative rates. A_c is the central 16 x 16 block of each
+      low-resolution image A; the operator is applied to the cropped image A_c on
+      its own domain Qc = [0,16]^2, with its own cells and boundary normalization
+      (midpoint rule, max(16, 8n) points per pixel and coordinate).
 (ii)  truncation error max |K - K_R| on the output grid against the bound
       2 B d W Delta^d exp(-2 xi R) of the truncation theorem.
 (iii) 1 - cSSIM against the squared L2 error / |Q|, with the bound of the

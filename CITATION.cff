@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper and the archived software."
 title: "Symmetrized Kantorovich NN operators on boxes: Sentinel-1 SAR experiments"
-version: 1.1.0
+version: 1.2.0
 date-released: 2026-12-13
 license: MIT
 repository-code: "https://github.com/metinzontul/symmetrized-kantorovich-sar"
@@ -15,7 +15,7 @@ identifiers:
     description: "Version 1.0.0"
   - type: doi
     value: "10.5281/zenodo.25155344"
-    description: "Version 1.1.0, used for the paper"
+    description: "Version 1.1.0"
 authors:
   - family-names: Anastassiou
     given-names: George A.

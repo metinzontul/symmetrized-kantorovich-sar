@@ -17,8 +17,9 @@ linear-power experiment, the checks of the theory and the runtime test.
 
 If you use this code, please cite the paper and the archived software
 (see `CITATION.cff`). DOI of all versions: https://doi.org/10.5281/zenodo.25108060;
-version 1.1.0, used for the paper: https://doi.org/10.5281/zenodo.25155344
-(version 1.0.0: https://doi.org/10.5281/zenodo.25108061).
+the version used for the paper is 1.2.0 (its DOI is listed on the Zenodo page;
+version 1.1.0: https://doi.org/10.5281/zenodo.25155344,
+version 1.0.0: https://doi.org/10.5281/zenodo.25108061).
 
 ## Contents
 
@@ -31,15 +32,17 @@ version 1.1.0, used for the paper: https://doi.org/10.5281/zenodo.25155344
 | `src/run_rescaling.py` | Main experiment (Sections 7.2-7.6): parameter selection on validation scenes, locked, test evaluation |
 | `src/analyze_results.py` | Summary over all settings, selection report, diagnostic figures |
 | `src/run_linear.py` | Rescaling in the linear power domain (Table 5) |
-| `src/theory_checks.py` | $L^2$ rate, truncation bound, cSSIM bound (Figure 6) |
+| `src/theory_checks.py` | $L^2$ rate on cropped 16 x 16 images (operator applied on the cropped domain), truncation bound, cSSIM bound (Figure 6) |
+| `src/check_band_metadata.py` | Band order VH/VV from the SNAP header stored in the GeoTIFF files |
 | `src/make_paper_figures.py` | Figures 1, 2 and 6 of the paper |
+| `src/verify_paper_claims.py` | Recomputes every number stated in Section 7 from `results/` and `tables/` and checks it against the paper (writes `results/claims_check.txt`) |
 | `src/make_tables.py` | LaTeX rows of Tables 2-5 of the paper, from `results/` and `tables/` (writes `tables/paper_tables.tex`) |
 | `src/make_visual_figure.py` | Figure 3 (visual comparison) |
 | `src/timing_benchmark_v2.py` | Figures 4 and 5, runtime study of Section 7.6 (size sweep, $n$ sweep, sampled direct sum); writes one record file; `--plot-only` redraws the figures from `tables/timing_v2.csv` |
 | `src/timing_benchmark.py` | Runtime test of version 1.0.0 (superseded by `timing_benchmark_v2.py`; its output is `tables/timing.csv`) |
 | `results/` | Locked parameter selections, validation scores, per-patch test metrics, patch positions (`patch_list.csv`) |
 | `tables/` | Summary tables, linear-domain results, checks, runtimes (`timing_v2.csv`) |
-| `results/timing_v2_record.json` | Runtime record: hardware, software versions, protocol, slopes, times, direct-sum extrapolation |
+| `results/timing_v2_record.json` | Runtime record: hardware, software versions, protocol, slopes, times, sampled direct-sum estimates |
 | `figures/paper/` | Figures of the paper (PDF) |
 | `environment.yml` | Conda environment (portable) |
 | `environment.lock.yml` | Exact package versions used for the paper (Windows, Python 3.11.18) |
@@ -62,9 +65,14 @@ from the RETINA project, <https://retina.sites.dmi.unipg.it/dataset.html>,
 and extract the eight GeoTIFF files (Berlin, Granada, Lisbon, Madrid,
 Normandy, Paris, Rome, Yorkshire_Dales) into `data/raw/`.
 
-The files hold sigma0 in linear scale. The bands carry no description; the
-second band is VV and the first VH (the median of the second band is 6-7 dB
-higher in every scene). `prepare_patches.py` uses this order.
+The files hold sigma0 in linear scale. The bands carry no GDAL description,
+but each file contains the SNAP (DIMAP) product header in TIFF tag 65000, which
+names band index 0 `Sigma0_VH` and band index 1 `Sigma0_VV` in all eight
+scenes. So the first band is VH and the second VV, in agreement with the median
+of the second band being 5.9-7.5 dB higher in every scene
+(`results/data_inventory.csv`). `prepare_patches.py`
+uses this order; `python check_band_metadata.py` (needs `tifffile`) prints the
+header entries and writes `results/band_metadata.txt`.
 
 ## Reproducing the paper
 
@@ -103,7 +111,7 @@ step 8, which measures runtimes.
 | Figures 1, 2, 6 | `python make_paper_figures.py` | `results/val_scores_*.csv`, `tables/check_*.csv` |
 | Figures 4, 5 | `python timing_benchmark_v2.py --plot-only` | `tables/timing_v2.csv` |
 | Tables 2-5 | `python make_tables.py` | `symkant.py` (Table 2), `tables/summary_all_configs.csv`, `tables/table_*.csv`, `tables/table_scene_SSIM_*.csv`, `results/selected_*.json`, `tables/linear_D2_S*.csv` |
-| Text values of Section 7 | - | `tables/summary_all_configs.csv`, `results/test_patch_metrics_*.csv` (patch win rates and PSNR differences, printed by `make_tables.py`), `results/timing_v2_record.json` (runtimes, memory, environment) |
+| Text values of Section 7 | `python verify_paper_claims.py` | `tables/summary_all_configs.csv`, `results/test_patch_metrics_*.csv` (patch win rates and PSNR differences, printed by `make_tables.py`), `results/timing_v2_record.json` (runtimes, memory, environment) |
 
 Figure 3 shows image patches and therefore needs the RETINA data (step 2). Table 1 lists symbols only. The rows written by `make_tables.py` were checked against the manuscript: all 36 rows agree digit for digit.
 
@@ -116,15 +124,21 @@ uses the fixed seed 20261211; repeated runs give identical results.
 ## Runtime protocol (step 8)
 
 `timing_benchmark_v2.py` times the grouped separable implementation
-(Algorithm 1 of the paper): 3 warm-up runs, then 10 timed runs, median and
-interquartile range; timed are the construction and normalization of the
-sparse weight matrices and the two sparse products, not disk I/O. Peak memory
-is measured with `tracemalloc`. The script first checks that the grouped
-weights give the truncated cell-based double sum with the same cut-off set
-(difference below 1e-10). The direct double sum is timed on 20 output pixels
-drawn uniformly at random (seed 20261213); full-image values are
-estimates (sample time / 20 x number of output pixels + setup) and, for
-larger inputs, log-log extrapolations. They are not measured full-size runs.
+(Algorithm 1 of the paper) and sparse bilinear interpolation: 3 warm-up runs,
+then 10 timed runs, median and interquartile range. Timed are the
+construction and normalization of the weight matrices and the two sparse
+products, not disk I/O; the weights of all methods, bilinear included, are
+built directly as sparse matrices. Peak memory is measured with `tracemalloc`
+in a separate run. The script first checks that the grouped weights give the
+truncated cell-based double sum with the same cut-off set, and that the
+sparse bilinear weights equal the dense reference `symkant.interp_matrix`.
+
+The direct double sum is timed on 50 output pixels drawn uniformly at random
+over the whole output grid (seed 20261213), with 1 warm-up and 5 timed runs,
+for input sizes 64 to 512. Full-image values are estimates:
+(median sample time / 50) x number of output pixels + one-time setup. They
+are not measured full-size runs, and no extrapolation beyond the tested
+sizes is made. All values are stored in `results/timing_v2_record.json`.
 
 ## Statistics
 
@@ -145,11 +159,18 @@ Test SSIM, mean over 160 patches; full table in `tables/summary_all_configs.csv`
 
 Under decimation with $S\ge3$, $K_n^c$ has the highest SSIM of all methods
 on every test scene. Under block averaging, Lanczos-3 in dB is best; in the
-linear power domain bicubic and Lanczos-3 produce negative sigma0 in
-81-100% of the patches, the positive operators never.
+linear power domain bicubic and Lanczos-3 produce nonpositive sigma0 in
+81-100% of the test patches, the positive operators never.
 
 ## Changes
 
+- **1.2.0** (2026-12): sparse bilinear weights built directly (no dense
+  intermediate) in `timing_benchmark_v2.py`, with a check against the dense
+  reference, and new runtime record; `check_band_metadata.py` confirms the band
+  order from the SNAP header; Figure 6 axis label and description of the
+  cropped-domain $L^2$ check; README runtime protocol corrected (50 sampled
+  pixels, no extrapolation). `verify_paper_claims.py` rechecks every number of Section 7
+  against the records (79 checks). Rescaling results unchanged.
 - **1.1.0** (2026-12): `make_tables.py` regenerates Tables 2-5; controlled runtime study `timing_benchmark_v2.py`
   with hardware/software record, $n$ sweep and documented direct-sum
   extrapolation; check of the grouped implementation against the truncated

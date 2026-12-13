@@ -13,5 +13,5 @@
   "related_identifiers": [
     {"identifier": "https://retina.sites.dmi.unipg.it/dataset.html", "relation": "references", "resource_type": "dataset"}
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

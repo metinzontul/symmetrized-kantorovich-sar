@@ -144,14 +144,14 @@ if f.exists():
              "K^c, selected (q,xi)": ("#e9a03b", "d-", r"$K_n^c$, selected $(q,\xi)$")}
     for name, g in R.groupby("operator", sort=False):
         m = g.groupby("n").L2.mean()
-        slope = np.polyfit(np.log(m.index[2:]), np.log(m.values[2:]), 1)[0]
+        slope = np.polyfit(np.log(m.index[2:]), np.log(m.values[2:]), 1)[0]   # fit on n = 4, ..., 32
         col, st, lab = style.get(name, ("k", "o-", name))
         ax.loglog(m.index, m.values, st, ms=3, color=col, label=f"{lab}: ${slope:.2f}$")
     n = np.array(sorted(R.n.unique()), float)
     ref = R.groupby("n").L2.mean().iloc[-1] * (n / n[-1]) ** -0.5 * 0.8
     ax.loglog(n, ref, "k-", lw=0.8, label=r"slope $-\frac{1}{2}$")
     ax.set_xlabel("$n$")
-    ax.set_ylabel(r"$\|K_n f_A - f_A\|_{L^2(Q_A)}$")
+    ax.set_ylabel(r"$\|K_n^\ast f_{A_c} - f_{A_c}\|_{L^2(Q_c)}$")
     ax.xaxis.set_major_locator(FixedLocator(n))
     ax.xaxis.set_major_formatter(ScalarFormatter())
     ax.xaxis.set_minor_formatter(NullFormatter())

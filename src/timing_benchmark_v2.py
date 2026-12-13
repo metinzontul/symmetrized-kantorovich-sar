@@ -14,7 +14,8 @@ with the same cut-off set (checked below on small images).
 
 Protocol: 3 warm-up runs, then 10 timed runs; median and interquartile range.
 Timed operations: construction and normalization of the weight matrices
-("build") and the two products ("apply"). Disk reading and plotting are not
+("build") and the two products ("apply"); the weights of all methods,
+bilinear included, are built directly as sparse matrices. Disk reading and plotting are not
 timed. Peak memory: separate run under tracemalloc.
 
 E1  size sweep:  S = 4, input m = 128 ... 2048, fixed (n, q, xi)
@@ -128,7 +129,17 @@ def sparse_weights(t, m, n, q, xi, R, centred):
 
 
 def bilinear_weights(t, m):
-    return sparse.csr_matrix(sk.interp_matrix(t, m, "bilinear")), 0
+    """Bilinear weights of sk.interp_matrix(t, m, "bilinear"), built directly in
+    sparse form (same border rule and normalization, no dense intermediate)."""
+    x = np.asarray(t, float) + 0.5                 # pixel centres at integers j (1-based)
+    base = np.floor(x).astype(np.int64)
+    j = base[:, None] + np.arange(-1, 3)[None, :]
+    w = sk.k_linear(x[:, None] - j)
+    ok = w != 0
+    rows = np.broadcast_to(np.arange(len(x))[:, None], j.shape)
+    W = sparse.coo_matrix((w[ok], (rows[ok], np.clip(j[ok], 1, m) - 1)), shape=(len(x), m)).tocsr()
+    W.sum_duplicates()
+    return sparse.diags(1.0 / np.asarray(W.sum(axis=1)).ravel()) @ W, 0
 
 
 def timed(build, A):
@@ -240,6 +251,14 @@ for key, (n, q, xi, c) in OPS.items():
     print(f"check {key}: max |grouped - truncated cell sum| = {err:.1e}")
     assert err < 1e-10
     env[f"check_grouped_vs_cellsum_{key}"] = err
+
+# check: sparse bilinear builder = dense reference sk.interp_matrix
+for mm in (7, 64):
+    tt = sk.output_nodes(mm * S, S, "D2")
+    err = float(np.abs(bilinear_weights(tt, mm)[0].toarray() - sk.interp_matrix(tt, mm, "bilinear")).max())
+    print(f"check bilinear m={mm}: max |sparse - dense| = {err:.1e}")
+    assert err < 1e-12
+    env[f"check_bilinear_sparse_vs_dense_m{mm}"] = err
 
 rows = []
 # ------------------------------------------------------------------ E1 size sweep
