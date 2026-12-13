@@ -17,7 +17,8 @@ linear-power experiment, the checks of the theory and the runtime test.
 
 If you use this code, please cite the paper and the archived software
 (see `CITATION.cff`). DOI of all versions: https://doi.org/10.5281/zenodo.25108060;
-version 1.0.0, used for the paper: https://doi.org/10.5281/zenodo.25108061.
+the version used for the paper is 1.1.0 (its DOI is listed on the Zenodo page;
+version 1.0.0: https://doi.org/10.5281/zenodo.25108061).
 
 ## Contents
 
@@ -29,13 +30,16 @@ version 1.0.0, used for the paper: https://doi.org/10.5281/zenodo.25108061.
 | `src/prepare_patches.py` | Extraction of the 252 x 252 patches, split into validation and test scenes |
 | `src/run_rescaling.py` | Main experiment (Sections 7.2-7.6): parameter selection on validation scenes, locked, test evaluation |
 | `src/analyze_results.py` | Summary over all settings, selection report, diagnostic figures |
-| `src/run_linear.py` | Rescaling in the linear power domain (Table 3) |
-| `src/theory_checks.py` | $L^2$ rate, truncation bound, cSSIM bound (Figure 5) |
-| `src/make_paper_figures.py` | Figures 1, 2 and 5 of the paper |
+| `src/run_linear.py` | Rescaling in the linear power domain (Table 5) |
+| `src/theory_checks.py` | $L^2$ rate, truncation bound, cSSIM bound (Figure 6) |
+| `src/make_paper_figures.py` | Figures 1, 2 and 6 of the paper |
+| `src/make_tables.py` | LaTeX rows of Tables 2-5 of the paper, from `results/` and `tables/` (writes `tables/paper_tables.tex`) |
 | `src/make_visual_figure.py` | Figure 3 (visual comparison) |
-| `src/timing_benchmark.py` | Figure 4 (runtime) |
+| `src/timing_benchmark_v2.py` | Figures 4 and 5, runtime study of Section 7.6 (size sweep, $n$ sweep, sampled direct sum); writes one record file; `--plot-only` redraws the figures from `tables/timing_v2.csv` |
+| `src/timing_benchmark.py` | Runtime test of version 1.0.0 (superseded by `timing_benchmark_v2.py`; its output is `tables/timing.csv`) |
 | `results/` | Locked parameter selections, validation scores, per-patch test metrics, patch positions (`patch_list.csv`) |
-| `tables/` | Summary tables, linear-domain results, checks, runtimes |
+| `tables/` | Summary tables, linear-domain results, checks, runtimes (`timing_v2.csv`) |
+| `results/timing_v2_record.json` | Runtime record: hardware, software versions, protocol, slopes, times, direct-sum extrapolation |
 | `figures/paper/` | Figures of the paper (PDF) |
 | `environment.yml` | Conda environment (portable) |
 | `environment.lock.yml` | Exact package versions used for the paper (Windows, Python 3.11.18) |
@@ -74,8 +78,8 @@ Run from `src/`, in this order (times on a desktop workstation):
 | 4 | `python analyze_results.py` | 1 min | `tables/summary_all_configs.csv`, `tables/selection_report.csv` |
 | 5 | `python theory_checks.py` | 1 min | `tables/check_*_D2_S2_VV.csv` |
 | 6 | `python run_linear.py --S 2` (also 3, 4) | 20 min each | `tables/linear_D2_S*.csv` |
-| 7 | `python make_paper_figures.py`, `python make_visual_figure.py` | 1 min | `figures/paper/` |
-| 8 | `python timing_benchmark.py` | 5-10 min | `tables/timing.csv`, `figures/paper/fig_timing.pdf` |
+| 7 | `python make_paper_figures.py`, `python make_visual_figure.py`, `python make_tables.py` | 1 min | `figures/paper/`, `tables/paper_tables.tex` |
+| 8 | `python timing_benchmark_v2.py` | 5-10 min | `tables/timing_v2.csv`, `results/timing_v2_record.json`, `figures/paper/fig_timing.pdf`, `fig_timing_n.pdf` |
 
 All 12 settings of step 3 (Windows command prompt):
 
@@ -92,13 +96,42 @@ for m in D1 D2; do for s in 2 3 4; do for b in VV VH; do python run_rescaling.py
 Two settings can run in parallel windows. Do not run anything else during
 step 8, which measures runtimes.
 
-**Without the data.** The figures and tables of the paper can be regenerated from the files in `results/` and `tables/` alone: `python analyze_results.py` and `python make_paper_figures.py` need no Sentinel-1 data. The patch positions are listed in `results/patch_list.csv`.
+**Without the data.** Every table and every figure except Figure 3 can be regenerated from the files in `results/` and `tables/` alone, without the Sentinel-1 data:
+
+| Paper item | Command | Source files |
+|---|---|---|
+| Figures 1, 2, 6 | `python make_paper_figures.py` | `results/val_scores_*.csv`, `tables/check_*.csv` |
+| Figures 4, 5 | `python timing_benchmark_v2.py --plot-only` | `tables/timing_v2.csv` |
+| Tables 2-5 | `python make_tables.py` | `symkant.py` (Table 2), `tables/summary_all_configs.csv`, `tables/table_*.csv`, `tables/table_scene_SSIM_*.csv`, `results/selected_*.json`, `tables/linear_D2_S*.csv` |
+| Text values of Section 7 | - | `tables/summary_all_configs.csv`, `results/test_patch_metrics_*.csv` (patch win rates and PSNR differences, printed by `make_tables.py`), `results/timing_v2_record.json` (runtimes, memory, environment) |
+
+Figure 3 shows image patches and therefore needs the RETINA data (step 2). Table 1 lists symbols only. The rows written by `make_tables.py` were checked against the manuscript: all 36 rows agree digit for digit.
 
 **Locked selections.** `run_rescaling.py` writes the selected parameters to
 `results/selected_<setting>.json` and reuses them in later runs, so the test
 set is evaluated with parameters chosen on the validation scenes only. To
 repeat the selection, delete the file or pass `--reselect`. Patch extraction
 uses the fixed seed 20261211; repeated runs give identical results.
+
+## Runtime protocol (step 8)
+
+`timing_benchmark_v2.py` times the grouped separable implementation
+(Algorithm 1 of the paper): 3 warm-up runs, then 10 timed runs, median and
+interquartile range; timed are the construction and normalization of the
+sparse weight matrices and the two sparse products, not disk I/O. Peak memory
+is measured with `tracemalloc`. The script first checks that the grouped
+weights give the truncated cell-based double sum with the same cut-off set
+(difference below 1e-10). The direct double sum is timed on 20 output pixels
+drawn uniformly at random (seed 20261213); full-image values are
+estimates (sample time / 20 x number of output pixels + setup) and, for
+larger inputs, log-log extrapolations. They are not measured full-size runs.
+
+## Statistics
+
+The 160 test patches come from four scenes and are not independent. The
+paper therefore reports patch win rates and scene-level mean differences
+descriptively. Patch-level p-values that may appear in `tables/` are not
+used in the paper to support generalization across scenes.
 
 ## Main results
 
@@ -114,6 +147,17 @@ Under decimation with $S\ge3$, $K_n^c$ has the highest SSIM of all methods
 on every test scene. Under block averaging, Lanczos-3 in dB is best; in the
 linear power domain bicubic and Lanczos-3 produce negative sigma0 in
 81-100% of the patches, the positive operators never.
+
+## Changes
+
+- **1.1.0** (2026-12): `make_tables.py` regenerates Tables 2-5; controlled runtime study `timing_benchmark_v2.py`
+  with hardware/software record, $n$ sweep and documented direct-sum
+  extrapolation; check of the grouped implementation against the truncated
+  cell sum; notes on the statistics and on the positivity correction of
+  Table 3 (nonpositive outputs are counted before correction; for dB and SSIM
+  they are replaced by the smallest positive input value of the same band in
+  the same patch). Results of the rescaling experiments are unchanged.
+- **1.0.0** (2026-12-12): version submitted with the first draft.
 
 ## License
 
