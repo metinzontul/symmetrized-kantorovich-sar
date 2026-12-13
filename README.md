@@ -17,8 +17,8 @@ linear-power experiment, the checks of the theory and the runtime test.
 
 If you use this code, please cite the paper and the archived software
 (see `CITATION.cff`). DOI of all versions: https://doi.org/10.5281/zenodo.25108060;
-the version used for the paper is 1.2.0 (its DOI is listed on the Zenodo page;
-version 1.1.0: https://doi.org/10.5281/zenodo.25155344,
+version 1.2.0, used for the paper: https://doi.org/10.5281/zenodo.25162611
+(version 1.1.0: https://doi.org/10.5281/zenodo.25155344,
 version 1.0.0: https://doi.org/10.5281/zenodo.25108061).
 
 ## Contents
